@@ -54,7 +54,22 @@ Based on these requirements, the program must determine whether the seating plan
 
 \section{Problem Analysis}
 
+\subsection{Input}
+Number of classes and number of students in each class. These data can be entered in the GUI manually.
 
+or
+
+An existing seating plan in the .csv format can be loaded for the generation of a new seating plan.
+
+\subsection{Process}
+If a seating plan is provided, the program will count the number of classes and the number of students in each class. 
+
+The dimensions of the seating plan will be determined by the total number of students
+
+The program will then generate a new seating plan satisfying all requirements if possible and notify the user of requirements that could not be satisfied.
+
+\subsection{Output}
+Displays the number of classes and their respective number of students. Displays the original seating plan (if applicable) and the generated seating plan. The generated seating plan can be saved in the .csv format.
 
 \section{Algorithm Design}
 
