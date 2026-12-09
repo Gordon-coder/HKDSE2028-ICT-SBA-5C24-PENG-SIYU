@@ -1,3 +1,4 @@
+#!/bin/python3
 import math
 
 num_of_classes = int(input("number of classes: "))
