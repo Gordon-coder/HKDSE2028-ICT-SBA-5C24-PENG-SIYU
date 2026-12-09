@@ -7,6 +7,8 @@
 \usepackage[numbers]{natbib}
 \usepackage{hyperref}
 \usepackage{pdfpages}
+\usepackage{parskip}
+\usepackage{enumitem}
 
 \graphicspath{{figures/}}
 
@@ -20,9 +22,22 @@
 
 \section{Introduction}
 
-It takes forever to create a seating plan for an examination hall. To reduce cheating, students from the same class should be separated. This is time consuming and tedious to do manually. This project aims to automate the process of creating a seating plan for an examination hall. 
+It takes forever to create a seating plan for an examination hall. To reduce cheating, students from the same class should be separated. This is time consuming and tedious to do manually. 
+
+This project aims to automate the process of creating a seating plan for an examination hall. 
 
 \section{Problem Identification}
+
+A list of classes and the number of students in each class is given. The number of rows and columns must be as close as possible. 
+
+Students from the same class must not sit next to each other, enforced by precedence: 
+\begin{enumerate}[nosep]
+  \item left and right, 
+  \item front and back, and 
+  \item the four diagonals.
+\end{enumerate}
+
+Each occupied seat must be explicitly labeled with the class and class number of the student sitting in that seat.
 
 \section{Problem Analysis}
 
