@@ -28,18 +28,33 @@ This project aims to automate the process of creating a seating plan for an exam
 
 \section{Problem Identification}
 
-A list of classes and the number of students in each class is given. The number of rows and columns must be as close as possible. 
 
-Students from the same class must not sit next to each other, enforced by precedence: 
-\begin{enumerate}[nosep]
-  \item left and right, 
-  \item front and back, and 
-  \item the four diagonals.
-\end{enumerate}
+\subsection{Problem requirements}
+\begin{itemize}
+  \item Assume that the minimum number of classes is 2, and each class contains at least 30 students.
+  
+  \item The user must input the total number of classes and the number of students in each class.
 
-Each occupied seat must be explicitly labeled with the class and class number of the student sitting in that seat.
+  \item The number of rows and columns must be as close as possible. 
+
+  \item Students from the same class must not sit next to each other, enforced by precedence: 
+  \begin{enumerate}[nosep]
+    \item left and right, 
+    \item front and back, and 
+    \item the four diagonals.
+  \end{enumerate}
+
+  \item Each occupied seat must be explicitly labeled with the class and class number of the student sitting in that seat.
+
+  \item The system must support saving and loading generated seating plans to/from external storage.
+
+\end{itemize}
+
+
 
 \section{Problem Analysis}
+
+
 
 \section{Algorithm Design}
 
