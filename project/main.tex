@@ -9,6 +9,7 @@
 \usepackage{pdfpages}
 \usepackage{parskip}
 \usepackage{enumitem}
+\usepackage{tikz}
 
 \graphicspath{{figures/}}
 
@@ -72,6 +73,65 @@ The program will then generate a new seating plan satisfying all requirements if
 Displays the number of classes and their respective number of students. Displays the original seating plan (if applicable) and the generated seating plan. The generated seating plan can be saved in the .csv format.
 
 \section{Algorithm Design}
+
+\subsection{Graph Theory}
+The final seating plan can be represented as a graph, where each seat is a vertex and each edge represents two students of different classes sitting next to each other. 
+
+The problem of generating a seating plan is similar to a graph coloring problem, where each class is assigned a unique color and adjacent vertices (seats) must not share the same color (class).
+
+Thus the final outcome of the seating plan can be separated into two cases:
+
+\subsubsection{Case 1: <4 classes}
+\begin{center}
+  \begin{tikzpicture}[node distance={15mm}, main/.style = {draw, circle}] 
+    \node[main] (1) {$A$}; 
+    \node[main] (2) [right of=1] {$B$};
+    \node[main] (3) [below of=1] {$C$};
+    \node[main] (4) [right of=3] {$A$};
+
+    \draw (1) -- (2);
+    \draw (1) -- (3);
+    \draw (2) -- (4);
+    \draw (3) -- (4);
+  \end{tikzpicture} 
+\end{center}
+
+With reference to the graph above, when you have only 3 classes, the students on the diagonals of the seating plan cannot be of different classes, and means that \hyperlink{req:4}{Requirement 4 (c)} cannot be satisfied.
+
+In this case, checking whether \hyperlink{req:4}{Requirement 4 (c)} can be satisfied is unnecessary, as it is impossible to satisfy it with less than 4 classes.
+
+\subsubsection{Case 2: >= 4 classes}
+As all planar graphs can be colored with 4 colors, \hyperlink{req:4}{Requirement 4 (c)} can be satisfied assuming that the classes are similar in size.
+
+Thus, we would have to check whether the classes can be arranged in a way that satisfies \hyperlink{req:4}{Requirement 4 (c)}.
+
+\subsection{The Algorithm}
+
+\subsubsection{Input Handling}
+The main algorithm starts with the handling the input data.
+
+The total number of students ($n_{total}$) can be calculated by summing up the students in each class.
+
+As the final seating layout must be as close to a square as possible, the number of rows ($r$) and columns ($c$) can be calculated as follows:
+
+\[
+r = \lceil{\sqrt{n_{total}}}\rceil
+\]
+
+\[
+c = \lceil{\frac{n_{total}}{r}}\rceil
+\]
+
+This guarantees that the number of seats is at least equal to the total number of students, and that the number of rows and columns are as close as possible.
+
+If the input to the program is an existing seating plan, the layout of the seating plan will be kept unchanged.
+
+\subsubsection{Seating Plan Generation}
+With the layout of the seating plan determined, the next step is to generate the seating plan.
+
+As the number of students in each class are given, this is not a typical graph coloring problem, as the number of vertices (students) of each color (class) is fixed. Therefore, a greedy algorithm can be used to generate the seating plan.
+
+Seats are filled in row by row starting from the top left corner of the seating plan. The algorithm will prioritize filling seats with students from classes that have the most remaining students to be seated. This minimizes the chances that there will be students from the same class left over when assigning the last row of seats.
 
 \section{Implementation}
 
