@@ -11,8 +11,8 @@ for i in range(num_of_classes):
     students_in_classes.append([cls, num_of_students])
     total_students += num_of_students
 
-rows = math.floor(math.sqrt(total_students))
-columns = total_students // rows + (1 if total_students % rows != 0 else 0)
+rows = math.ceil(math.sqrt(total_students))
+columns = math.ceil(total_students / rows)
 
 plan = [[None for j in range(columns)] for i in range(rows)]
 
